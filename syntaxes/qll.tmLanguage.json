@@ -38,7 +38,7 @@
     "storage": {
       "patterns": [{
         "name": "storage.type.qll",
-        "match": "\\b(struct|void|byte|int|bool|string)\\b"
+        "match": "\\b(struct|void|byte|int|float|bool|string)\\b"
       }]
     },
     "values": {
@@ -78,7 +78,7 @@
         "end": "'",
         "patterns": [{
           "name": "constant.character.escape.qll",
-          "match": "\\\\[\\\\'\"n]"
+          "match": "\\\\([\\\\'\"nrt0]|x[0-9a-fA-F]{2})"
         }]
       },{
         "name": "string.quoted.double.qll",
@@ -86,12 +86,15 @@
         "end": "\"",
         "patterns": [{
           "name": "constant.character.escape.qll",
-          "match": "\\\\[\\\\'\"n]"
+          "match": "\\\\([\\\\'\"nrt0]|x[0-9a-fA-F]{2})"
         }]
       }]
     },
     "numbers": {
       "patterns": [{
+        "name": "constant.numeric.float.qll",
+        "match": "-?\\b([0-9]+\\.[0-9]+([eE][+-]?[0-9]+)?f|[0-9]+[eE][+-]?[0-9]+f|Inf|NaN)\\b"
+      },{
         "name": "constant.numeric.hexadecimal.qll",
         "match": "\\b(-?0x[0-9a-fA-F]+)\\b"
       },{
